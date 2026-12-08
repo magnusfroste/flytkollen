@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flytkollen – flyter eller sjunker?</title>
+<meta name="description" content="Tryck på knappen och se om saken flyter eller sjunker i vattnet. Naturvetenskap och teknik åk 1–3, femton saker i tre nivåer.">
+<meta property="og:title" content="Flytkollen – flyter eller sjunker?">
+<meta property="og:description" content="Stenen, korken, apelsinen och isbiten: tryck och se vad som händer i vattnet. NO åk 1–3.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://flytkollen.shipholm.dev/kort.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://flytkollen.shipholm.dev/">
+<meta name="skolappar:kotten" content="top-left">
+<meta name="skolappar:version" content="1">
+<meta name="skolappar:updated" content="2026-12-08">
+<link rel="manifest" href="site.webmanifest">
+<link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--papper:#f7f2e6;--text:#2f2a24;--accent:#2a6f8f;--mork:#1d4f66;--ljus:#cfe0e8;--stjarn:#e8b53a;--fel:#c0392b;--kort:#fffdf7;}
+</style>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hud" id="hud">
+  <div class="hud-rad">
+    <span class="hud-prickar" id="hudprickar" role="status" aria-label="Uppgifter i nivån"></span>
+    <span class="hud-stjarnor" id="stjarnrad" role="status">★ 0</span>
+    <button class="hud-knapp" id="ljudknapp" aria-label="Stäng av ljud">🔊</button>
+  </div>
+</header>
+
+<main id="spela" hidden>
+  <div class="scenrada">
+    <svg id="scen" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+      <rect x="30" y="104" width="340" height="176" rx="16" fill="#cfe0ea"/>
+      <rect x="38" y="112" width="324" height="160" rx="12" fill="#dceaf0"/>
+      <rect id="vatten" class="vatten" x="40" y="150" width="320" height="122" rx="10" fill="#8fc4dd"/>
+      <path class="vag" d="M40 152 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#dff2fa" stroke-width="5" stroke-linecap="round"/>
+      <rect x="24" y="100" width="352" height="12" rx="6" fill="#b6c9d3"/>
+      <g id="foremal"></g>
+      <rect x="30" y="266" width="340" height="14" rx="7" fill="#9fb6c2"/>
+    </svg>
+  </div>
+
+  <p id="sraloud" class="sr-only" aria-live="polite"></p>
+  <div class="knapprad">
+    <button class="val" id="knapp-flyter" aria-label="Den flyter">
+      <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+        <path d="M10 60 q10 -7 20 0 t20 0 t20 0 t20 0" fill="none" stroke="#4a8fb0" stroke-width="5" stroke-linecap="round"/>
+        <rect x="8" y="62" width="84" height="26" rx="6" fill="#cfe6ef"/>
+        <circle cx="50" cy="44" r="18" fill="#2a6f8f"/>
+        <path d="M30 62 a20 12 0 0 0 40 0 z" fill="#1d4f66"/>
+        <path d="M26 34 q6 -10 16 -8" fill="none" stroke="#7fb7cd" stroke-width="4" stroke-linecap="round"/>
+        <path d="M74 34 q-6 -10 -16 -8" fill="none" stroke="#7fb7cd" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <button class="val" id="knapp-sjunker" aria-label="Den sjunker">
+      <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+        <path d="M10 26 q10 -7 20 0 t20 0 t20 0 t20 0" fill="none" stroke="#4a8fb0" stroke-width="5" stroke-linecap="round"/>
+        <rect x="8" y="28" width="84" height="60" rx="6" fill="#cfe6ef"/>
+        <circle cx="50" cy="70" r="15" fill="#2a6f8f"/>
+        <path d="M50 10 v18 M42 22 l8 8 l8 -8" fill="none" stroke="#1d4f66" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+</main>
+
+<div id="startskarm" class="skarm">
+  <div class="start-lada">
+    <svg class="kotten" id="kotten" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+      <ellipse cx="60" cy="66" rx="30" ry="34" fill="#b07b46"/>
+      <path d="M34 60 q8 -8 16 0 M50 52 q8 -8 16 0 M66 60 q8 -8 16 0 M40 74 q8 -8 16 0 M56 68 q8 -8 16 0 M72 74 q8 -8 16 0 M48 88 q8 -8 16 0 M64 88 q8 -8 16 0" fill="none" stroke="#8d5f33" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="60" cy="44" rx="26" ry="24" fill="#c98d55"/>
+      <circle cx="50" cy="42" r="9" fill="#fffdf7"/><circle cx="70" cy="42" r="9" fill="#fffdf7"/>
+      <circle cx="51" cy="43" r="4.5" fill="#2f2a24"/><circle cx="69" cy="43" r="4.5" fill="#2f2a24"/>
+      <path d="M52 56 q8 8 16 0" fill="none" stroke="#2f2a24" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="42" cy="54" r="4" fill="#e08a7a" opacity=".55"/><circle cx="78" cy="54" r="4" fill="#e08a7a" opacity=".55"/>
+      <path d="M30 78 q-12 -4 -16 -14" fill="none" stroke="#b07b46" stroke-width="6" stroke-linecap="round"/>
+      <path d="M90 78 q12 -4 16 -14" fill="none" stroke="#b07b46" stroke-width="6" stroke-linecap="round"/>
+      <path d="M58 20 q2 -10 10 -12" fill="none" stroke="#6b4a2a" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+    <h1>Flytkollen</h1>
+    <p class="underrubrik">Tryck på en av de två stora knapparna: flyter saken eller sjunker den? Sedan ser du vad som händer i vattnet.</p>
+    <button class="play" aria-label="Börja spela">Börja</button>
+    <details class="vuxen">
+      <summary>För dig som är vuxen</summary>
+      <p>Flytkollen tränar att sortera material efter en egenskap: om de flyter eller sjunker i vatten. Barnet ser en sak ovanför en vattenbalja, trycker på bilden för <em>flyter</em> (saken vilar på vattenytan) eller <em>sjunker</em> (pil nedåt) och får sedan se saken falla, stänka och antingen flyta på ytan eller sjunka till botten. Förklaringen sägs högt, till exempel att korken är lätt och full av luft.</p>
+      <p>Nivå 1: sten, mynt, kork, boll, träkloss. Nivå 2: äpple, ägg, isbit, apelsin med skal, gem. Nivå 3: apelsin utan skal, folieboll, burk med lock, träsked, druva – där utfallet inte syns på föremålet. Stjärna bara när barnet svarar rätt första gången; ett fel kostar ingenting, efter två fel pulserar rätt knapp. Spelet har inga ord på spelplanen och ingen klocka.</p>
+      <p><strong>Naturorienterande ämnen, åk 1–3.</strong> Det som tränas är att observera och sortera material efter egenskapen flyter/sjunker – inte att förklara densitet.</p>
+      <p class="lgr22">Kursplan, fysik åk 1–3: ”Hur material kan sorteras efter några egenskaper, till exempel utseende, om de är magnetiska och om de flyter eller sjunker i vatten. Hur materialen kan återvinnas.”</p>
+      <p class="lgr22">Kursplan, fysik åk 1–3: ”Enkla fältstudier, observationer och experiment. Utförande och dokumentation av undersökningarna med ord, bilder och digitala verktyg.”</p>
+      <p>Alla bilder är ritade i kod. Femton saker i tre nivåer. Faktan är vardaglig och kontrollerbar i en hink vatten: ett färskt ägg sjunker, en isbit flyter, en apelsin flyter med skal och sjunker utan. Röst: OmniVoice · CC BY-NC. Inga uppgifter om barn sparas.</p>
+      <p class="version">Version 1 · uppdaterad 2026-12-08</p>
+    </details>
+  </div>
+</div>
+
+<div id="nivaklar" class="skarm" hidden>
+  <div class="start-lada">
+    <h2 id="niva-titel">Nivån är klar!</h2>
+    <p class="slutstjarnor" id="niva-stjarnor">★ 5 av 15</p>
+    <button class="play" id="niva-vidare" aria-label="Nästa nivå">▶</button>
+  </div>
+</div>
+
+<div id="slutskarm" class="skarm" hidden>
+  <div class="start-lada">
+    <h2>Alla nivåer är klara!</h2>
+    <p class="slutstjarnor" id="slut-stjarnor">★ 15 av 15</p>
+    <button class="play" id="spela-igen" aria-label="Spela igen">▶</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="ljud/lines.js"></script>
+<script src="ljud/rosten.js"></script>
+<script src="app.js"></script>
+<script src="https://www.skolappar.org/kotten.js" defer></script>
+</body>
+</html>
